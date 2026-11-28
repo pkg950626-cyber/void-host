@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOID HOST | Game & VPS Hosting</title>
+<style>
+:root{--bg:#080b12;--panel:#101622;--line:#202b3c;--text:#edf3ff;--muted:#8b9ab0;--blue:#3985ff;--green:#25d69a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#0b101a;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 17px;font-weight:bold;background:var(--blue);color:white}
+button.secondary{background:#202c40}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+aside{width:225px;padding:24px 15px;border-right:1px solid var(--line);background:#0b101a}
+nav button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:var(--muted)}
+nav button.active,nav button:hover{background:#17243a;color:white}
+main{padding:32px;width:100%;max-width:1250px;margin:auto}
+h1{font-size:30px;margin:0 0 8px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:25px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}
+.card h3{margin:0 0 12px}.number{font-size:28px;font-weight:bold}
+.tag{color:var(--green);font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+input,select{width:100%;padding:13px;background:#080e18;border:1px solid var(--line);border-radius:8px;color:white;margin:8px 0 16px}
+label{font-size:13px;color:var(--muted)}
+.section{display:none}.section.active{display:block}
+.server{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.notice{padding:14px;border:1px solid #35445a;background:#111c2c;border-radius:9px;color:#b9c9df;margin:18px 0}
+footer{padding:25px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+@media(max-width:700px){.layout{display:block}aside{width:100%;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}main{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VOID <span>HOST</span></div>
+  <div>
+    <button class="secondary" onclick="showSection('account')">Sign in</button>
+    <button onclick="showSection('account')">Create account</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside>
+<nav>
+<button class="active" onclick="showSection('dashboard',this)">◈ Dashboard</button>
+<button onclick="showSection('games',this)">▣ Game Hosting</button>
+<button onclick="showSection('vps',this)">▤ VPS Hosting</button>
+<button onclick="showSection('servers',this)">▥ My Servers</button>
+<button onclick="showSection('billing',this)">◇ Billing & Payments</button>
+<button onclick="showSection('account',this)">♙ Account</button>
+<button onclick="showSection('owner',this)">⚙ Owner Panel</button>
+</nav>
+</aside>
+
+<main>
+<section id="dashboard" class="section active">
+<h1>Welcome to VOID HOST</h1>
+<p class="muted">Powerful game servers and cloud infrastructure.</p>
+<div class="grid">
+<div class="card"><p class="muted">Game Servers</p><div class="number">0</div><span class="tag">Your servers</span></div>
+<div class="card"><p class="muted">VPS Instances</p><div class="number">0</div><span class="tag">Your VPS machines</span></div>
+<div class="card"><p class="muted">Account Credits</p><div class="number">0</div><span class="tag">Available credits</span></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Game Hosting</h3><p class="muted">Create and manage your game servers.</p><button onclick="showSection('games')">Explore game hosting</button></div>
+<div class="card"><h3>VPS Hosting</h3><p class="muted">Virtual servers with configurable resources.</p><button onclick="showSection('vps')">Explore VPS plans</button></div>
+</div>
+<div class="notice">Your dashboard will display real account and server information after backend integration.</div>
+</section>
+
+<section id="games" class="section">
+<h1>Game Server Hosting</h1>
+<p class="muted">Choose a game to configure your hosting plan.</p>
+<div class="grid">
+<div class="card"><h3>Minecraft</h3><p class="muted">Java and Bedrock server hosting</p><button onclick="createRequest('Minecraft')">Configure server</button></div>
+<div class="card"><h3>Counter-Strike 2</h3><p class="muted">Dedicated CS2 server</p><button onclick="createRequest('CS2')">Configure server</button></div>
+<div class="card"><h3>Counter-Strike 1.6</h3><p class="muted">Classic multiplayer hosting</p><button onclick="createRequest('CS 1.6')">Configure server</button></div>
+<div class="card"><h3>Rust</h3><p class="muted">Rust dedicated server</p><button onclick="createRequest('Rust')">Configure server</button></div>
+<div class="card"><h3>ARK</h3><p class="muted">ARK dedicated server</p><button onclick="createRequest('ARK')">Configure server</button></div>
+</div>
+</section>
+
+<section id="vps" class="section">
+<h1>VPS Hosting</h1>
+<p class="muted">Virtual private server plans and resource options.</p>
+<div class="grid">
+<div class="card"><h3>Starter VPS</h3><p>Configurable CPU and RAM</p><p class="muted">Plan availability depends on connected nodes.</p><button onclick="createRequest('Starter VPS')">Request plan</button></div>
+<div class="card"><h3>Performance VPS</h3><p>Higher resource allocation</p><p class="muted">Plan availability depends on connected nodes.</p><button onclick="createRequest('Performance VPS')">Request plan</button></div>
+<div class="card"><h3>Advanced VPS</h3><p>Flexible resource configuration</p><p class="muted">Plan availability depends on connected nodes.</p><button onclick="createRequest('Advanced VPS')">Request plan</button></div>
+</div>
+<div class="notice">VPS provisioning requires real virtualization nodes and a secure provisioning backend. No virtual machine is created by this page alone.</div>
+</section>
+
+<section id="servers" class="section">
+<h1>My Servers</h1>
+<p class="muted">Your game servers and VPS instances will appear here.</p>
+<div class="card">
+<h3>No connected servers yet</h3>
+<p class="muted">Sign in and connect the hosting backend to load your saved servers.</p>
+</div>
+</section>
+
+<section id="billing" class="section">
+<h1>Billing & Payments</h1>
+<div class="card">
+<h3>EasyPaisa Manual Payments</h3>
+<p class="muted">Payment references will be submitted for owner verification.</p>
+<label>Transaction ID</label><input id="transaction" placeholder="Enter transaction reference">
+<label>Payment amount</label><input id="amount" type="number" min="1" placeholder="Amount in PKR">
+<button onclick="paymentRequest()">Submit payment for review</button>
+</div>
+</section>
+
+<section id="account" class="section">
+<h1>Account</h1>
+<div class="card">
+<h3>Sign in / Register</h3>
+<p class="muted">Secure account authentication will be connected to Supabase.</p>
+<label>Email address</label><input type="email" id="email" placeholder="you@example.com">
+<label>Password</label><input type="password" id="password" placeholder="Your password">
+<div class="actions">
+<button onclick="authRequest('login')">Sign in</button>
+<button class="secondary" onclick="authRequest('register')">Create account</button>
+</div>
+<p id="authMessage" class="muted"></p>
+</div>
+</section>
+
+<section id="owner" class="section">
+<h1>Owner Control Panel</h1>
+<p class="muted">Restricted administration area. Owner access must be verified by the backend.</p>
+<div class="grid">
+<div class="card"><h3>User Management</h3><p class="muted">User roles and account controls</p></div>
+<div class="card"><h3>Node Management</h3><p class="muted">Connect and monitor hosting nodes</p></div>
+<div class="card"><h3>Payment Reviews</h3><p class="muted">Review submitted payment references</p></div>
+<div class="card"><h3>Resource Gifts</h3><p class="muted">Manage free server resources and credits</p></div>
+</div>
+<div class="notice">Owner permissions are NOT granted by hiding this page. The backend must verify the owner's identity on every protected request.</div>
+</section>
+</main>
+</div>
+<footer>VOID HOST © 2026 · Game Hosting · VPS Hosting</footer>
+
+<script>
+// Set this to your deployed Render backend URL after deployment.
+const API_BASE = "";
+
+function showSection(id,button){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ const target=document.getElementById(id);
+ if(target)target.classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+}
+
+async function api(path,data){
+ if(!API_BASE){
+  alert("Backend not connected yet. This feature will work after Render and Supabase setup.");
+  return null;
+ }
+ try{
+  const response=await fetch(API_BASE+path,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Request failed");
+  return result;
+ }catch(error){
+  alert(error.message);
+  return null;
+ }
+}
+
+function createRequest(game){
+ alert(game+" selected. Server provisioning will be enabled after the hosting backend and nodes are connected.");
+}
+
+async function authRequest(action){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){alert("Enter your email and password.");return;}
+ const result=await api("/api/auth/"+action,{email,password});
+ if(result)document.getElementById("authMessage").textContent="Authentication request completed.";
+}
+
+async function paymentRequest(){
+ const transaction=document.getElementById("transaction").value.trim();
+ const amount=Number(document.getElementById("amount").value);
+ if(!transaction||!Number.isFinite(amount)||amount<=0){
+  alert("Enter a valid transaction ID and amount.");return;
+ }
+ await api("/api/payments",{transaction,amount});
+}
+</script>
+</body>
+</html>
