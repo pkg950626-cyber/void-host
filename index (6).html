@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>VOID HOST | Game & VPS Hosting</title>
+<style>
+:root{--bg:#080b12;--panel:#101725;--panel2:#162236;--line:#263247;--text:#f2f6ff;--muted:#94a3b8;--blue:#438cff;--green:#22d69b;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:white;font-weight:700}button:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#253249}.danger{background:#a83249}.success{background:#147b5a}
+header{height:72px;background:#0b111d;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:950;letter-spacing:2px}.logo span{color:var(--blue)}.header-right{display:flex;gap:9px;align-items:center}
+.layout{display:flex;min-height:calc(100vh - 72px)}aside{width:235px;flex-shrink:0;background:#0b111d;border-right:1px solid var(--line);padding:22px 13px}
+.nav-label{color:#61738c;font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:15px 12px 7px}
+nav button{width:100%;display:flex;gap:12px;text-align:left;align-items:center;background:transparent;color:var(--muted);margin:3px 0}
+nav button.active,nav button:hover{background:#192840;color:white}
+main{width:100%;max-width:1500px;margin:auto;padding:32px}.page{display:none}.page.active{display:block}
+h1{font-size:29px;margin:0 0 9px}h2{font-size:19px;margin:0 0 15px}h3{font-size:16px;margin:0 0 10px}p{line-height:1.6}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:23px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.stat{font-size:29px;font-weight:850;margin:9px 0}.tag{font-size:11px;color:var(--green);font-weight:bold}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.notice{padding:14px 16px;background:#111d30;border:1px solid #2c405d;border-radius:10px;color:#bdcce0;margin:17px 0}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;padding:12px;background:#080e18;border:1px solid var(--line);border-radius:8px;color:white;outline:none}
+input:focus,select:focus{border-color:var(--blue)}.form{max-width:540px}.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#1a2c42;color:#9dc5ff;font-size:11px}
+.hidden{display:none!important}.status{color:var(--green)}.hero{padding:35px;border-radius:17px;background:radial-gradient(ellipse at 80% 10%,#173b70 0,transparent 45%),linear-gradient(120deg,#111b2c,#0b111d);border:1px solid var(--line)}
+.hero h1{font-size:38px;max-width:650px}.hero p{max-width:650px;color:#b2c2d8}
+footer{text-align:center;padding:24px;color:var(--muted);border-top:1px solid var(--line)}
+#toast{position:fixed;bottom:20px;right:20px;background:#18263a;border:1px solid #344965;border-radius:10px;padding:13px 17px;display:none;z-index:30;max-width:90%}
+@media(max-width:760px){.layout{display:block}aside{width:100%;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto;font-size:12px}main{padding:19px}header{padding:0 15px}.header-right .secondary{display:none}.hero h1{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">VOID <span>HOST</span></div>
+ <div class="header-right">
+  <span id="sessionLabel" class="muted">Not signed in</span>
+  <button class="secondary" onclick="showPage('account')">Account</button>
+ </div>
+</header>
+<div class="layout">
+<aside>
+ <nav>
+  <div class="nav-label">OVERVIEW</div>
+  <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">◈ Dashboard</button>
+  <button data-page="servers" onclick="showPage('servers',this)">▣ My Servers</button>
+  <div class="nav-label">HOSTING</div>
+  <button data-page="games" onclick="showPage('games',this)">▤ Game Hosting</button>
+  <button data-page="vps" onclick="showPage('vps',this)">▥ VPS Hosting</button>
+  <div class="nav-label">ACCOUNT</div>
+  <button data-page="billing" onclick="showPage('billing',this)">◇ Billing & Payments</button>
+  <button data-page="account" onclick="showPage('account',this)">♙ Sign in / Register</button>
+  <div class="nav-label">MANAGEMENT</div>
+  <button data-page="owner" onclick="showPage('owner',this)">⚙ Owner Panel</button>
+ </nav>
+</aside>
+<main>
+<section id="dashboard" class="page active">
+ <div class="hero"><span class="pill">GAME & CLOUD INFRASTRUCTURE</span><h1>Power your world with VOID HOST.</h1><p>Manage game servers and virtual private servers from one hosting dashboard. Connect your infrastructure to activate real provisioning.</p><div class="actions"><button onclick="showPage('games')">Explore game hosting</button><button class="secondary" onclick="showPage('vps')">Explore VPS hosting</button></div></div>
+ <div class="grid">
+  <div class="card"><span class="muted">Game servers</span><div class="stat" id="gameCount">—</div><span class="tag">Live data requires backend</span></div>
+  <div class="card"><span class="muted">VPS instances</span><div class="stat" id="vpsCount">—</div><span class="tag">Live data requires backend</span></div>
+  <div class="card"><span class="muted">Account balance</span><div class="stat">—</div><span class="tag">Connect billing backend</span></div>
+ </div>
+ <div class="notice">This is the frontend. Authentication, billing, server controls and VPS provisioning become operational only after the secure backend, database and hosting nodes are configured.</div>
+</section>
+
+<section id="games" class="page">
+ <h1>Game Server Hosting</h1><p class="muted">Choose a game to submit a hosting request.</p>
+ <div class="grid">
+  <div class="card"><h3>Minecraft</h3><p class="muted">Java and Bedrock server options.</p><button onclick="requestService('Minecraft')">Configure</button></div>
+  <div class="card"><h3>Counter-Strike 2</h3><p class="muted">Dedicated multiplayer server.</p><button onclick="requestService('CS2')">Configure</button></div>
+  <div class="card"><h3>Counter-Strike 1.6</h3><p class="muted">Classic multiplayer hosting.</p><button onclick="requestService('CS 1.6')">Configure</button></div>
+  <div class="card"><h3>Rust</h3><p class="muted">Dedicated Rust server.</p><button onclick="requestService('Rust')">Configure</button></div>
+  <div class="card"><h3>ARK</h3><p class="muted">ARK dedicated server.</p><button onclick="requestService('ARK')">Configure</button></div>
+ </div>
+</section>
+
+<section id="vps" class="page">
+ <h1>VPS Hosting</h1><p class="muted">Virtual private server plans. Actual availability depends on connected compute nodes.</p>
+ <div class="grid">
+  <div class="card"><h3>Starter VPS</h3><p class="muted">Entry-level virtual machine plan.</p><p>CPU, RAM and storage set by the owner.</p><button onclick="requestService('Starter VPS')">Request plan</button></div>
+  <div class="card"><h3>Performance VPS</h3><p class="muted">Higher resource allocation.</p><p>CPU, RAM and storage set by the owner.</p><button onclick="requestService('Performance VPS')">Request plan</button></div>
+  <div class="card"><h3>Advanced VPS</h3><p class="muted">Flexible compute resources.</p><p>CPU, RAM and storage set by the owner.</p><button onclick="requestService('Advanced VPS')">Request plan</button></div>
+ </div>
+ <div class="notice">VPS creation requires a real virtualization host (for example, a properly secured Proxmox node) and a backend integration. This page does not create virtual machines by itself.</div>
+</section>
+
+<section id="servers" class="page">
+ <h1>My Servers</h1><p class="muted">Your provisioned game servers and VPS instances will appear here.</p>
+ <div class="card"><h3>No server data loaded</h3><p class="muted">Sign in and connect the backend API to display your servers, status, console and file manager.</p></div>
+</section>
+
+<section id="billing" class="page">
+ <h1>Billing & Payments</h1><p class="muted">Submit a payment reference for manual review.</p>
+ <div class="card form">
+  <h3>EasyPaisa payment submission</h3>
+  <label>Transaction reference / ID</label><input id="paymentRef" placeholder="Enter transaction reference">
+  <label>Amount (PKR)</label><input id="paymentAmount" type="number" min="1" placeholder="Enter amount">
+  <label>Payment note (optional)</label><input id="paymentNote" placeholder="Order or plan details">
+  <button onclick="submitPayment()">Submit for owner review</button>
+  <p class="muted">Do not enter your EasyPaisa PIN or password here. Payment approval must be verified by the owner.</p>
+ </div>
+</section>
+
+<section id="account" class="page">
+ <h1>Account access</h1><p class="muted">Create an account or sign in to your VOID HOST account.</p>
+ <div class="card form">
+  <label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+  <label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Password">
+  <div class="actions"><button onclick="authenticate('register')">Create account</button><button class="secondary" onclick="authenticate('login')">Sign in</button></div>
+  <button class="secondary" onclick="authenticate('logout')">Sign out</button>
+  <p id="authStatus" class="muted">Authentication is not connected until API_BASE is configured.</p>
+ </div>
+</section>
+
+<section id="owner" class="page">
+ <h1>Owner Control Center</h1><p class="muted">Owner-only administration. Every operation must be authorized by the backend.</p>
+ <div class="notice">The owner panel is not protected by frontend visibility. The backend must verify the signed-in user's identity and owner permission for every admin request.</div>
+ <div class="grid">
+  <div class="card"><h3>User & Role Management</h3><p class="muted">Review users and assign permitted roles.</p><button onclick="loadUsers()">Load users</button></div>
+  <div class="card"><h3>Hosting Nodes</h3><p class="muted">Manage connected game and VPS nodes.</p><button onclick="loadNodes()">Load nodes</button></div>
+  <div class="card"><h3>Payment Reviews</h3><p class="muted">Review submitted payment references.</p><button onclick="loadPayments()">Load payments</button></div>
+  <div class="card"><h3>Resource Management</h3><p class="muted">Manage plans, quotas and complimentary resources.</p><button onclick="toast('Connect the owner API to manage resources.')">Manage resources</button></div>
+ </div>
+ <div class="card">
+  <h2>User role manager</h2>
+  <label>User ID (provided by authenticated user list)</label><input id="roleUserId" placeholder="User UUID">
+  <label>New role</label><select id="newRole"><option value="member">Member</option><option value="moderator">Moderator</option><option value="admin">Admin</option><option value="vip">VIP</option><option value="premium">Premium</option></select>
+  <button onclick="changeRole()">Save role change</button>
+  <p class="muted">Role changes require a protected backend endpoint and must be recorded in an audit log. Never grant owner privileges through this dropdown.</p>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Admin results</h2><pre id="adminResults" style="white-space:pre-wrap;color:#b9c9df;overflow:auto">No data loaded.</pre></div>
+</section>
+</main>
+</div>
+<footer>VOID HOST © 2026 · Game Hosting · VPS Hosting</footer>
+<div id="toast"></div>
+<script>
+/*
+  BACKEND SETUP:
+  After deploying the backend on Render, replace the empty string below
+  with your HTTPS Render service URL, for example:
+  const API_BASE = "https://your-service.onrender.com";
+
+  Never put Supabase service-role keys, panel API keys, SSH passwords,
+  node credentials or other secrets in this HTML file.
+*/
+const API_BASE = "";
+
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",4000);
+}
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);if(page)page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ const navButton=button||document.querySelector('nav button[data-page="'+id+'"]');
+ if(navButton)navButton.classList.add("active");
+}
+async function api(path,method="GET",data){
+ if(!API_BASE){toast("Backend not connected yet. Deploy and configure the backend first.");return null}
+ try{
+  const headers={"Content-Type":"application/json"};
+  const token=localStorage.getItem("void_host_access_token");
+  if(token)headers.Authorization="Bearer "+token;
+  const response=await fetch(API_BASE+path,{method,headers,body:data?JSON.stringify(data):undefined});
+  const result=await response.json().catch(()=>({error:"Invalid server response"}));
+  if(!response.ok)throw new Error(result.error||"Request failed ("+response.status+")");
+  return result;
+ }catch(error){toast(error.message);return null}
+}
+async function authenticate(action){
+ if(action==="logout"){
+  localStorage.removeItem("void_host_access_token");
+  document.getElementById("sessionLabel").textContent="Not signed in";
+  toast("Signed out on this device.");return;
+ }
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ if(!email||!password){toast("Enter your email and password.");return}
+ const result=await api("/api/auth/"+action,"POST",{email,password});
+ if(result){
+  if(result.access_token)localStorage.setItem("void_host_access_token",result.access_token);
+  document.getElementById("authStatus").textContent=action==="register"?"Registration submitted. Check your email if verification is enabled.":"Sign-in request completed.";
+  document.getElementById("sessionLabel").textContent=email;
+  toast("Authentication request completed.");
+ }
+}
+async function requestService(plan){
+ const result=await api("/api/requests","POST",{service:plan});
+ if(result)toast("Request submitted.");
+ else if(!API_BASE)toast("Selected "+plan+". Backend connection is required to submit a real request.");
+}
+async function submitPayment(){
+ const reference=document.getElementById("paymentRef").value.trim();
+ const amount=Number(document.getElementById("paymentAmount").value);
+ const note=document.getElementById("paymentNote").value.trim();
+ if(!reference||!Number.isFinite(amount)||amount<=0){toast("Enter a valid transaction reference and amount.");return}
+ const result=await api("/api/payments","POST",{reference,amount,currency:"PKR",note,provider:"easypaisa"});
+ if(result)toast("Payment submitted for review.");
+}
+async function adminLoad(path){
+ const result=await api(path);
+ if(result)document.getElementById("adminResults").textContent=JSON.stringify(result,null,2);
+}
+function loadUsers(){adminLoad("/api/owner/users")}
+function loadNodes(){adminLoad("/api/owner/nodes")}
+function loadPayments(){adminLoad("/api/owner/payments")}
+async function changeRole(){
+ const user_id=document.getElementById("roleUserId").value.trim();
+ const role=document.getElementById("newRole").value;
+ if(!user_id){toast("Enter the user's UUID.");return}
+ const result=await api("/api/owner/users/role","PATCH",{user_id,role});
+ if(result){toast("Role updated.");loadUsers()}
+}
+</script>
+</body>
+</html>
